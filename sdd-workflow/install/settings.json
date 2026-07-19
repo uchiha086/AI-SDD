@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "//": "SDD 工具包(Windows)配置。hooks 用 PowerShell 调用 .ps1(非阻断,建议性)。permissions 减少读操作弹窗。",
+
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(find:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(mvn -q test:*)",
+      "Bash(mvn test:*)",
+      "Bash(mvn -q verify:*)",
+      "Bash(mvn checkstyle:check)",
+      "Bash(gradle test:*)"
+    ],
+    "deny": [
+      "Bash(mysql:*)",
+      "Bash(mysqldump:*)",
+      "Read(./**/*.env)",
+      "Read(./**/application-prod*.yml)",
+      "Read(./**/application-prod*.yaml)"
+    ]
+  },
+
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/verify-citations.ps1"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/dod-reminder.ps1"
+          }
+        ]
+      }
+    ]
+  }
+}

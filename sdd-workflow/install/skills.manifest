@@ -1,0 +1,13 @@
+# SDD skill 清单(UTF-8,供 bootstrap.ps1 读取,避免中文写进 .ps1 乱码)
+# 格式:  name|description|源文件相对路径
+explore-service|探索微服务,产出服务画像(职责边界/接口/上下游依赖/领域模型),每条结论附代码引用。知识底座第一步。|skills/00-explore-service.md
+extract-style|从现有代码归纳12维度代码风格宪法(constitution.md),以多数派写法为规范,产出可放进各服务 CLAUDE.md 的风格约束。|skills/01-extract-style.md
+spec|需求分析:先澄清歧义,再拆解功能点,产出 Given-When-Then 验收标准。需求流水线第一步,产出需人工定稿。|skills/02-spec.md
+db-design|数据库变更设计:只读DDL快照/数据字典,给≥2方案+评分矩阵,每个变更配变更/回滚/校验三件套。绝不连生产库。|skills/03-db-design.md
+api-design|接口设计:按向后兼容决策树判定新增vs扩展vs升版本,给≥2方案+评分矩阵,先查接口清单的消费方。|skills/04-api-design.md
+call-chain|调用链分析:识别需求涉及哪些微服务、调用时序、事务与一致性边界、分布式风险与反模式。|skills/05-call-chain.md
+code-design|生成代码修改清单(改哪、怎么改),每处回链设计条款+代码引用,遵循风格宪法。须在红蓝对抗收敛后执行。|skills/06-code-design.md
+gen-tests|测试先行(Red):由独立测试作者从人工批准的验收标准派生验收/契约/单元测试,初始必须全红。与代码作者隔离。|skills/07-gen-tests.md
+gen-code|生成代码让测试变绿(Green)再重构(Refactor),严格遵循风格宪法。禁止改测试凑绿。与测试作者隔离。|skills/08-gen-code.md
+teach-me|新手补上下文:让AI先讲课,列出看懂某决策所需的前置知识并附代码引用,帮你边核对边把自己垫高到能评估。|skills/teach-me.md
+red-team-review|红蓝对抗设计评审:红方专职挑刺(异常分支/兼容性/一致性/与底座冲突/未验证假设),只找问题不附和。|skills/red-team-review.md
